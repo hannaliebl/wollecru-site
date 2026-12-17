@@ -390,28 +390,14 @@ iframe {
 
 /* Newsletter page */
 
-.small-page-header {
-  padding-top: 30px;
-  text-align: center;
+.newsletter-page-header {
+  background-image: url('/img/wool-blankets-barn.jpg');
+  background-position: center bottom;
 }
 
-.small-page-header-logo img {
-  width: 150px;
-}
-
-.small-page-header nav ul {
-  margin-top: 30px;
-}
-
-.newsletter-header {
-  background: url('/img/wool-sheep.jpg') no-repeat center;
-  background-position: center 30%;
-  background-size: cover;
-  min-height: 500px;
-}
-
-.newsletter-header .section-title {
-  text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.5);
+.newsletter-page-header .page-title {
+  color: white;
+  text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.6);
 }
 
 .posts {
@@ -468,11 +454,5 @@ iframe {
   .post {
     grid-template-columns: 1fr;
     gap: 15px;
-  }
-  .newsletter-header {
-    min-height: 350px;
-  }
-  .newsletter-header .section-title {
-    font-size: 60px;
   }
 }

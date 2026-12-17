@@ -22,7 +22,7 @@ npm run build      # outputs _site/
 | `src/_data/contact.json` | Contact section, newsletter embed, bottom photo, credits | CMS |
 | `src/img/` | All images, including photos uploaded through the CMS | CMS |
 | `src/index.njk` | The home page template (same markup as the old hand-written `index.html`) | Maintainers |
-| `src/newsletter.njk` | The Newsletter page: sign-up box and past posts from Substack | Maintainers |
+| `src/newsletter.njk` | The Newsletter page: past posts from Substack | Maintainers |
 | `src/_includes/` | `<head>` tags and the menu, shared by both pages | Maintainers |
 | `src/styles.css` | Styles. Section header background photos are set here. | Maintainers |
 | `.pages.yml` | What the CMS shows editors | Maintainers |
