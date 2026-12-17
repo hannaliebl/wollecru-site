@@ -15,7 +15,9 @@ You don't need any technical knowledge or a GitHub account.
 | **Site settings** | The name, pronunciation and tagline at the top, the "Shop" link, the contact email, the logo |
 | **Intro (Farming Healthy Soil)** | The first section of text |
 | **Wool / Flora / Wine section** | Each section is a list of parts: a heading, some text, then photos. Drag parts or photos to reorder them. |
-| **Contact and newsletter section** | Address, Instagram, newsletter text, the photo at the bottom, photo credits |
+| **Contact and newsletter section** | Address, Instagram, newsletter text, the photo at the bottom, photo credits. The newsletter text also appears on the Newsletter page. |
+
+The posts on the **Newsletter** page come straight from Substack. Publish on Substack as usual and they appear on the website by the next morning.
 
 ## Saving
 

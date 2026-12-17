@@ -387,3 +387,92 @@ p {
 iframe {
   max-width: 100%;
 }
+
+/* Newsletter page */
+
+.small-page-header {
+  padding-top: 30px;
+  text-align: center;
+}
+
+.small-page-header-logo img {
+  width: 150px;
+}
+
+.small-page-header nav ul {
+  margin-top: 30px;
+}
+
+.newsletter-header {
+  background: url('/img/wool-sheep.jpg') no-repeat center;
+  background-position: center 30%;
+  background-size: cover;
+  min-height: 500px;
+}
+
+.newsletter-header .section-title {
+  text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.5);
+}
+
+.posts {
+  margin: 0;
+}
+
+.post {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 30px;
+  align-items: start;
+  margin-bottom: 50px;
+}
+
+/* Posts without a photo use the full width. */
+.post > div:only-child {
+  grid-column: 1 / -1;
+}
+
+.post-image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.post-title {
+  font-family: 'El Messiri', sans-serif;
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+.post-title a {
+  text-decoration: none;
+}
+
+.post-date {
+  font-size: 16px;
+  font-style: italic;
+  margin: 5px 0 0 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 660px) {
+  .post {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .newsletter-header {
+    min-height: 350px;
+  }
+  .newsletter-header .section-title {
+    font-size: 60px;
+  }
+}

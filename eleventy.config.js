@@ -84,6 +84,12 @@ export default function (eleventyConfig) {
   // Single-line fields that allow **bold**, *italic*, and links (no paragraphs).
   eleventyConfig.addFilter("markdownInline", (value) => md.renderInline(String(value ?? "")));
 
+  // Newsletter post dates, e.g. "October 31, 2026" and "2026-10-31". UTC so the
+  // day doesn't depend on the build server's time zone.
+  eleventyConfig.addFilter("readableDate", (date) =>
+    date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }));
+  eleventyConfig.addFilter("isoDate", (date) => date.toISOString().slice(0, 10));
+
   // JSON for a <script type="application/ld+json"> block. Escapes "<" so text
   // can never close the script tag early.
   eleventyConfig.addFilter("jsonLd", (value) => JSON.stringify(value).replace(/</g, "\\u003c"));

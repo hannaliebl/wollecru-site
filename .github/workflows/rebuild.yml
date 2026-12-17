@@ -1,0 +1,23 @@
+# Rebuilds the live site every morning so new Substack posts show up on the
+# Newsletter page. Needs a Netlify build hook URL saved as the repo secret
+# NETLIFY_BUILD_HOOK (see README.md); without it this does nothing.
+name: Daily rebuild
+
+on:
+  schedule:
+    - cron: "0 11 * * *" # 6/7am Eastern
+  workflow_dispatch:
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Netlify build
+        env:
+          HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "NETLIFY_BUILD_HOOK isn't set; skipping."
+            exit 0
+          fi
+          curl -fsS -X POST -d '{}' "$HOOK"
