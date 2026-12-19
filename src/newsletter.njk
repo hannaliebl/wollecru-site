@@ -29,6 +29,12 @@ description: Seasonal news from Wollecru farm about the sheep, lambing, wool and
 {% include "nav.njk" %}
     </header>
     <section class="text-container">
+      {#- Same Substack as the sign-up box in the home page's contact section. #}
+      <div class="text-section newsletter-intro">
+        <p><a href="{{ contact.newsletter_embed | replace('/embed', '') }}">Sign up for our seasonal newsletter</a>
+          to hear news from the farm, get a first look at products for sale, and find out when meat is available.
+          Past newsletters are below.</p>
+      </div>
       <h2>Past newsletters</h2>
       {%- if newsletter.posts.length %}
       <ol class="posts">
