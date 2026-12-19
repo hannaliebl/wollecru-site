@@ -1,0 +1,62 @@
+---
+permalink: /newsletter/
+title: Newsletter – Wollecru Sheep Farm in Westport, NY
+description: Seasonal news from Wollecru farm about the sheep, lambing, wool and weaving, the plant nursery and vineyard. Read past newsletters or sign up.
+---
+{#- Posts come from the farm's Substack (src/_data/newsletter.js). The header
+    matches the home page's, with a different photo. -#}
+<!DOCTYPE html>
+<html lang='en'>
+
+<head>
+{% include "head.njk" %}
+</head>
+<body>
+  <div class="container">
+    <header class="page-header newsletter-page-header">
+      <div class="text-container">
+      <div class="logo-container">
+        <a href="/"><img class="logo" src="{{ site.logo }}" alt="Wollecru home" eleventy:ignore /></a>
+      </div>
+      </div>
+
+      <div class="title-text-container">
+        <h1 class="page-title">newsletter</h1>
+        <div class="logo-medium-container">
+          <a href="/"><img class="logo-medium" src="{{ site.logo }}" alt="Wollecru home" eleventy:ignore /></a>
+        </div>
+      </div>
+{% include "nav.njk" %}
+    </header>
+    <section class="text-container">
+      {#- Same Substack as the sign-up box in the home page's contact section. #}
+      <div class="text-section newsletter-intro">
+        <p><a href="{{ contact.newsletter_embed | replace('/embed', '') }}">Sign up for our seasonal newsletter</a>
+          to hear news from the farm, get a first look at products for sale, and find out when meat is available.
+          Past newsletters are below.</p>
+      </div>
+      <h2>Past newsletters</h2>
+      {%- if newsletter.posts.length %}
+      <ol class="posts">
+        {%- for post in newsletter.posts %}
+        <li class="post">
+          {%- if post.image %}
+          {#- Substack's CDN already resizes these, so skip Eleventy Image. #}
+          <img class="post-image" src="{{ post.image }}" alt="" width="800" height="600" loading="lazy" decoding="async" eleventy:ignore>
+          {%- endif %}
+          <div>
+            <h3 class="post-title"><a href="{{ post.url }}">{{ post.title }}</a></h3>
+            <p class="post-date"><time datetime="{{ post.date | isoDate }}">{{ post.date | readableDate }}</time></p>
+            <p>{{ post.excerpt }}</p>
+            <p><a href="{{ post.url }}">Read on Substack<span class="visually-hidden">: {{ post.title }}</span> →</a></p>
+          </div>
+        </li>
+        {%- endfor %}
+      </ol>
+      {%- else %}
+      <p>Read all of our newsletters on <a href="{{ meta.substack }}/archive">Substack</a>.</p>
+      {%- endif %}
+    </section>
+  </div>
+</body>
+</html>

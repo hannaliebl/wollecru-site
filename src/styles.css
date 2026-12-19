@@ -286,8 +286,11 @@ nav li a {
 }
 
 @media (max-width: 660px)  {
+  /* Fit the content instead of a fixed height, so every page shows the same
+     strip of photo below the menu (this padding plus the menu's 30px margin). */
   .page-header {
-    min-height: 670px;
+    min-height: 0;
+    padding-bottom: 40px;
   }
   nav ul {
     display: block;
@@ -313,6 +316,28 @@ nav li a {
   }
   nav ul {
     margin-top: 275px;
+  }
+}
+
+/* Page headers are the same height on every page, with the menu a set distance
+   from the bottom of the photo however many lines of text are above it. */
+@media (min-width: 661px) {
+  .page-header {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    min-height: 817px;
+    padding-bottom: 80px;
+  }
+  /* Full width, as they'd be outside the flex layout (minus their padding). */
+  .page-header > * {
+    width: calc(100% - 40px);
+  }
+  .page-header nav {
+    margin-top: auto;
+  }
+  .page-header nav ul {
+    margin-top: 40px;
   }
 }
 
@@ -386,4 +411,86 @@ p {
 /* Keep the newsletter sign-up box inside narrow phone screens. */
 iframe {
   max-width: 100%;
+}
+
+/* Newsletter page */
+
+.newsletter-page-header {
+  background-image: url('/img/wood.jpg');
+  background-position: center top;
+}
+
+.newsletter-page-header .page-title {
+  color: white;
+  text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.6);
+}
+
+/* The logo sits over the dark logs on narrow screens, so make it white like the
+   title (at every width, so it matches). */
+.newsletter-page-header .logo,
+.newsletter-page-header .logo-medium {
+  filter: brightness(0) invert(1) drop-shadow(1px 1px 6px rgba(0, 0, 0, 0.6));
+}
+
+/* Padding, not margin, so it doesn't collapse into the paragraph's own margin.
+   With that margin it's 60px below the photo, like the gaps between sections. */
+.newsletter-intro {
+  padding-top: 40px;
+}
+
+.posts {
+  margin: 0;
+}
+
+.post {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 30px;
+  align-items: start;
+  margin-bottom: 50px;
+}
+
+/* Posts without a photo use the full width. */
+.post > div:only-child {
+  grid-column: 1 / -1;
+}
+
+.post-image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.post-title {
+  font-family: 'El Messiri', sans-serif;
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+.post-title a {
+  text-decoration: none;
+}
+
+.post-date {
+  font-size: 16px;
+  font-style: italic;
+  margin: 5px 0 0 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 660px) {
+  .post {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
 }

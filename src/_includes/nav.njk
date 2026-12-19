@@ -1,0 +1,10 @@
+{#- The menu. Section links point back to the home page from other pages. #}
+{%- set home = "" if page.url == "/" else "/" %}
+      <nav class="text-container"><ul>
+        <li><a href="{{ home }}#wool">Wool</a></li>
+        <li><a href="{{ home }}#flora">Flora</a></li>
+        <li><a href="{{ home }}#wine">Wine</a></li>
+        <li><a href="{{ site.shop_url }}">Shop</a></li>
+        <li><a href="/newsletter/"{% if page.url == "/newsletter/" %} aria-current="page"{% endif %}>Newsletter</a></li>
+        <li><a href="{{ home }}#contact">Contact</a></li>
+      </ul></nav>
